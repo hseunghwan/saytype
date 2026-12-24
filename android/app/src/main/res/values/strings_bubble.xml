@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_accessibility_label" translatable="false">SayType bubble</string>
+    <string name="bubble_accessibility_summary">A floating mic for voice input in other apps, whichever keyboard is open.</string>
+    <string name="bubble_accessibility_description">The SayType bubble reads the text field you are typing in: its text, the cursor and selection, and the name of the app. It uses this to put your dictated words in the right place. It reads nothing while the bubble is off, and it skips password fields, fields marked sensitive or private, and banking and payment apps. Only your recording leaves the phone. It goes to the server you set in SayType, and when AI polish is on, that server sends the transcript to Anthropic to tidy it up. You can turn this off here at any time.</string>
+    <string name="bubble_start">Dictate into this field</string>
+    <string name="bubble_stop">Finish dictation</string>
+    <string name="bubble_working">Turning speech into text</string>
+    <string name="bubble_inserted">Text added</string>
+    <string name="bubble_inserted_raw">Added without polish</string>
+    <string name="bubble_undo">Undo</string>
+    <string name="bubble_retry">Retry</string>
+    <string name="bubble_open_app">Open app</string>
+    <string name="bubble_field_gone">That text field is no longer available</string>
+    <string name="bubble_copy">Copy text</string>
+    <string name="bubble_copied">Copied</string>
+    <string name="bubble_hide">Hide bubble</string>
+    <string name="bubble_drop_to_hide">Drop here to hide</string>
+    <string name="bubble_release_to_hide">Let go to hide</string>
+</resources>

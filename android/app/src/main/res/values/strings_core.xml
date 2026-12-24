@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SayType</string>
+    <string name="error_audio_failed">Couldn\'t record audio</string>
+    <string name="error_permission">Allow microphone access to dictate</string>
+    <string name="error_network">Can\'t reach your server</string>
+    <string name="error_auth">Your server rejected the token. Check it in Server settings.</string>
+    <string name="error_recording_limit">Recording limit reached</string>
+    <string name="error_timeout">Your server took too long to answer</string>
+    <string name="error_silent">No speech detected</string>
+    <string name="error_unknown">Something went wrong. Try again.</string>
+    <string name="notice_limit_warning">Recording ends in %1$s</string>
+    <string name="notice_polish_failed">AI polish failed, so the raw transcript was inserted.</string>
+    <string name="recording_channel_name">Recording</string>
+    <string name="recording_notification_title">SayType is using the microphone</string>
+</resources>

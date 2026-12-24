@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboard_talk">눌러서 말하기</string>
+    <string name="keyboard_stop">말하기 끝내기</string>
+    <string name="keyboard_cancel">취소</string>
+    <string name="keyboard_working">처리하고 있어요</string>
+    <string name="keyboard_hold_hint">길게 누르면 번역할 수 있어요</string>
+    <string name="keyboard_hold_hint_languages">길게 누르면 번역 · %1$s</string>
+
+    <string name="keyboard_starting">마이크를 켜고 있어요</string>
+    <string name="keyboard_listening">듣고 있어요. 다 말했으면 누르세요.</string>
+    <string name="keyboard_listening_translate">어떤 언어로 말해도 %1$s로 적어 드려요</string>
+    <string name="keyboard_listening_edit_all">이 글을 어떻게 고칠지 말하세요</string>
+    <string name="keyboard_listening_edit_paragraph">이 문단을 어떻게 고칠지 말하세요</string>
+    <string name="keyboard_listening_edit_selection">선택한 부분을 어떻게 고칠지 말하세요</string>
+    <string name="keyboard_listening_write">어떤 글이 필요한지 말하세요</string>
+
+    <string name="keyboard_transcribing">받아쓰는 중</string>
+    <string name="keyboard_polishing">다듬는 중</string>
+    <string name="keyboard_translating">번역하는 중</string>
+    <string name="keyboard_editing">고치는 중</string>
+    <string name="keyboard_drafting">초안 쓰는 중</string>
+
+    <string name="keyboard_done_insert">글을 넣었어요</string>
+    <string name="keyboard_done_translate">번역을 넣었어요</string>
+    <string name="keyboard_done_edit">글을 고쳤어요</string>
+
+    <string name="keyboard_choice_dictate">받아쓰기</string>
+    <string name="keyboard_choice_translate">%1$s로 번역</string>
+    <string name="keyboard_choice_add_language">언어 추가</string>
+    <string name="keyboard_choice_all">글 전체</string>
+    <string name="keyboard_choice_paragraph">이 문단</string>
+    <string name="keyboard_release_cancel">위로 밀어 고르세요. 그냥 놓으면 취소돼요.</string>
+    <string name="keyboard_release_dictate">놓으면 받아쓰기를 시작해요</string>
+    <string name="keyboard_release_translate">놓고 말하면 %1$s로 적어 드려요</string>
+    <string name="keyboard_release_add_language">놓으면 번역할 언어를 고를 수 있어요</string>
+    <string name="keyboard_release_all">놓으면 글 전체를 고쳐요</string>
+    <string name="keyboard_release_paragraph">놓으면 이 문단만 고쳐요</string>
+
+    <string name="keyboard_edit">말로 고치기</string>
+    <string name="keyboard_edit_selection">선택한 부분 말로 고치기</string>
+    <string name="keyboard_write">대신 써 주기</string>
+    <string name="keyboard_nothing_to_edit">아직 고칠 글이 없어요</string>
+    <string name="keyboard_partial_edit">글이 길어서 커서 주변만 고쳐요.</string>
+
+    <string name="keyboard_no_server">연결된 서버가 없어요</string>
+    <string name="keyboard_no_server_action">서버 설정하기</string>
+    <string name="keyboard_no_microphone">마이크 권한이 꺼져 있어요</string>
+    <string name="keyboard_no_microphone_action">권한 켜기</string>
+    <string name="keyboard_password">비밀번호 칸에서는 음성 입력을 쓰지 않아요</string>
+
+    <string name="keyboard_retry">다시 시도</string>
+    <string name="keyboard_settings">설정</string>
+    <string name="keyboard_learned">사전에 추가했어요: %1$s</string>
+    <string name="keyboard_undo_failed">그 뒤로 글이 바뀌어서 되돌릴 수 없어요.</string>
+    <string name="keyboard_insert_failed">여기에는 넣지 못했어요. 글 칸을 누르고 다시 해 보세요.</string>
+    <string name="keyboard_held">다른 칸일 수 있어서 아직 넣지 않았어요</string>
+    <string name="keyboard_held_insert">여기에 넣기</string>
+    <string name="keyboard_held_close">이 글 버리기</string>
+
+    <string name="keyboard_open_app">SayType 열기</string>
+    <string name="keyboard_undo">실행 취소</string>
+    <string name="keyboard_redo">다시 실행</string>
+    <string name="keyboard_backspace">지우기</string>
+    <string name="keyboard_at">골뱅이</string>
+    <string name="keyboard_next">다음 키보드</string>
+    <string name="keyboard_picker">키보드 고르기</string>
+    <string name="keyboard_return">줄바꿈</string>
+    <string name="keyboard_return_go">이동</string>
+    <string name="keyboard_return_search">검색</string>
+    <string name="keyboard_return_send">보내기</string>
+    <string name="keyboard_return_next">다음</string>
+    <string name="keyboard_return_done">완료</string>
+    <string name="keyboard_return_previous">이전</string>
+</resources>

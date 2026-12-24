@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_accessibility_summary">어떤 키보드를 쓰든 다른 앱 위에 떠 있는 마이크로 음성 입력을 할 수 있어요.</string>
+    <string name="bubble_accessibility_description">SayType 버블은 지금 입력 중인 텍스트 칸을 읽습니다. 칸의 내용, 커서와 선택 영역, 앱 이름입니다. 받아쓴 말을 올바른 자리에 넣는 데 이 정보를 씁니다. 버블이 꺼져 있으면 아무것도 읽지 않고, 비밀번호 칸, 민감하거나 비공개로 표시된 칸, 은행과 결제 앱은 건너뜁니다. 휴대폰 밖으로 나가는 것은 녹음뿐입니다. 녹음은 SayType에 설정한 서버로 가고, AI 다듬기가 켜져 있으면 서버가 받아쓴 글을 Anthropic에 보내 다듬습니다. 언제든 여기서 끌 수 있습니다.</string>
+    <string name="bubble_start">이 칸에 받아쓰기</string>
+    <string name="bubble_stop">받아쓰기 끝내기</string>
+    <string name="bubble_working">말을 글로 바꾸는 중</string>
+    <string name="bubble_inserted">입력했어요</string>
+    <string name="bubble_inserted_raw">다듬지 않고 입력했어요</string>
+    <string name="bubble_undo">되돌리기</string>
+    <string name="bubble_retry">다시 시도</string>
+    <string name="bubble_open_app">앱 열기</string>
+    <string name="bubble_field_gone">입력하던 칸을 찾을 수 없어요</string>
+    <string name="bubble_copy">텍스트 복사</string>
+    <string name="bubble_copied">복사했어요</string>
+    <string name="bubble_hide">버블 숨기기</string>
+    <string name="bubble_drop_to_hide">여기에 놓으면 숨겨요</string>
+    <string name="bubble_release_to_hide">손을 떼면 숨겨요</string>
+</resources>

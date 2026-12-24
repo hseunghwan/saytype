@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboard_ime_label" translatable="false">SayType</string>
+
+    <string name="keyboard_talk">Tap to talk</string>
+    <string name="keyboard_stop">Finish talking</string>
+    <string name="keyboard_cancel">Cancel</string>
+    <string name="keyboard_working">Working on it</string>
+    <string name="keyboard_hold_hint">Hold to translate instead</string>
+    <string name="keyboard_hold_hint_languages">Hold to translate · %1$s</string>
+
+    <string name="keyboard_starting">Turning on the mic</string>
+    <string name="keyboard_listening">Listening. Tap when you\'re finished.</string>
+    <string name="keyboard_listening_translate">Speak any language, get %1$s</string>
+    <string name="keyboard_listening_edit_all">Say what to change in this text</string>
+    <string name="keyboard_listening_edit_paragraph">Say what to change in this paragraph</string>
+    <string name="keyboard_listening_edit_selection">Say what to change in the selection</string>
+    <string name="keyboard_listening_write">Say what you need written</string>
+
+    <string name="keyboard_transcribing">Transcribing</string>
+    <string name="keyboard_polishing">Polishing</string>
+    <string name="keyboard_translating">Translating</string>
+    <string name="keyboard_editing">Editing</string>
+    <string name="keyboard_drafting">Drafting</string>
+
+    <string name="keyboard_done_insert">Text added</string>
+    <string name="keyboard_done_translate">Translation added</string>
+    <string name="keyboard_done_edit">Text updated</string>
+
+    <string name="keyboard_choice_dictate">Dictate</string>
+    <string name="keyboard_choice_translate">Translate to %1$s</string>
+    <string name="keyboard_choice_add_language">Add a language</string>
+    <string name="keyboard_choice_all">Whole text</string>
+    <string name="keyboard_choice_paragraph">This paragraph</string>
+    <string name="keyboard_release_cancel">Slide up to choose. Let go to cancel.</string>
+    <string name="keyboard_release_dictate">Let go to dictate</string>
+    <string name="keyboard_release_translate">Let go to speak and get %1$s</string>
+    <string name="keyboard_release_add_language">Let go to pick a translation language</string>
+    <string name="keyboard_release_all">Let go to edit the whole text</string>
+    <string name="keyboard_release_paragraph">Let go to edit this paragraph</string>
+
+    <string name="keyboard_edit">Edit by voice</string>
+    <string name="keyboard_edit_selection">Edit selection by voice</string>
+    <string name="keyboard_write">Draft it for me</string>
+    <string name="keyboard_nothing_to_edit">There\'s nothing here to edit yet</string>
+    <string name="keyboard_partial_edit">This text is long, so only the part near the cursor will change.</string>
+
+    <string name="keyboard_no_server">No server connected</string>
+    <string name="keyboard_no_server_action">Set up your server</string>
+    <string name="keyboard_no_microphone">The mic is off for this app</string>
+    <string name="keyboard_no_microphone_action">Turn it on</string>
+    <string name="keyboard_password">Voice is off in password fields</string>
+
+    <string name="keyboard_retry">Retry</string>
+    <string name="keyboard_settings">Settings</string>
+    <string name="keyboard_learned">Added to your dictionary: %1$s</string>
+    <string name="keyboard_undo_failed">The text has changed since, so this can\'t be reversed.</string>
+    <string name="keyboard_insert_failed">Couldn\'t insert it here. Tap a text field and try again.</string>
+    <string name="keyboard_held">Kept back, this may be another field</string>
+    <string name="keyboard_held_insert">Insert here</string>
+    <string name="keyboard_held_close">Discard this text</string>
+
+    <string name="keyboard_open_app">Open SayType</string>
+    <string name="keyboard_undo">Undo</string>
+    <string name="keyboard_redo">Redo</string>
+    <string name="keyboard_backspace">Delete</string>
+    <string name="keyboard_at">At sign</string>
+    <string name="keyboard_next">Next keyboard</string>
+    <string name="keyboard_picker">Choose a keyboard</string>
+    <string name="keyboard_return">Return</string>
+    <string name="keyboard_return_go">Go</string>
+    <string name="keyboard_return_search">Search</string>
+    <string name="keyboard_return_send">Send</string>
+    <string name="keyboard_return_next">Next</string>
+    <string name="keyboard_return_done">Done</string>
+    <string name="keyboard_return_previous">Previous</string>
+</resources>

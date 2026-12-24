@@ -130,7 +130,7 @@ class VoiceSessionController(
                 val messages = PromptBuilder.messages(
                     effect.mode, effect.transcript, context, dictionary.termList(), current.languageVariants,
                 )
-                SessionEvent.Refined(gateway().complete(messages))
+                SessionEvent.Refined(PromptBuilder.readReply(effect.mode, gateway().complete(messages)))
             }
             SessionEffect.CancelWork -> work?.cancel()
             is SessionEffect.Insert -> target?.let { it.insert(InsertionSpacing.fit(effect.text, it.context())) }

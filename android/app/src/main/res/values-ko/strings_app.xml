@@ -91,8 +91,8 @@
     <string name="app_practice_edit_done">부탁한 대로 메시지 전체가 바뀌었어요.</string>
     <string name="app_practice_selection_title">일부분만 고쳐 보세요</string>
     <string name="app_practice_selection_say">이걸 미술관 관람으로 바꿔 줘.</string>
-    <string name="app_practice_selection_start">토요일: 아홉 시에 팬케이크, 강변 산책 길게, 어두워지기 전에 집.</string>
-    <string name="app_practice_selection_part">강변 산책 길게</string>
+    <string name="app_practice_selection_start">토요일: 아홉 시에 팬케이크, 강변 산책, 어두워지기 전에 집.</string>
+    <string name="app_practice_selection_part">강변 산책</string>
     <string name="app_practice_selection_done">선택한 부분만 바뀌었어요.</string>
     <string name="app_practice_select_for_me">대신 선택해 주기</string>
     <string name="app_practice_translate_title">말한 것과 다른 언어로 쓰기</string>

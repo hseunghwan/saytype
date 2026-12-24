@@ -112,4 +112,6 @@ python tools/drive.py --serial emulator-5566 token ../server/config.toml
 
 `core/prompt/TaskPrompts.kt` holds one short prompt per mode: dictation, translation, editing and drafting. They were written for this app and tuned against the gateway's Haiku model, because the longer desktop prompt made the model translate, answer the speaker or keep filler words. A few lines in `PromptTexts.kt` (dictionary and language-variant wording, language names) come from the MIT-licensed OpenTypeless desktop app. The license is in `licenses/opentypeless-desktop-MIT.txt`.
 
+An edit puts its result inside `<edited_text>` tags, and the app inserts only what is inside them. Without the tags the model sometimes wrote "old text → new text". A reply with no tags changes nothing and shows an error.
+
 Dictation sends no closing line after the transcript. A closing line such as "return the cleaned transcript" made the model echo the input.

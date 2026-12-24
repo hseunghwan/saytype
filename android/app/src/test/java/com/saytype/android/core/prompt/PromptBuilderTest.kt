@@ -112,4 +112,13 @@ class PromptBuilderTest {
         assertTrue(long.length <= 600)
         assertTrue(long.startsWith("term0, term1"))
     }
+
+    @Test
+    fun anEditReplyYieldsOnlyItsTaggedText() {
+        val edit = VoiceMode.Rewrite(RewriteScope.Selection)
+        assertEquals("museum visit", PromptBuilder.readReply(edit, "river walk → <edited_text>\nmuseum visit\n</edited_text>"))
+        assertEquals("a\nb", PromptBuilder.readReply(edit, "<edited_text>x</edited_text> Wait. <edited_text>a\nb</edited_text>"))
+        assertEquals("", PromptBuilder.readReply(edit, "river walk → museum visit"))
+        assertEquals("a → b", PromptBuilder.readReply(VoiceMode.Dictation, "a → b"))
+    }
 }

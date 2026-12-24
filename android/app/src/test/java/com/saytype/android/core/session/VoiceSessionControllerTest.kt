@@ -188,7 +188,7 @@ class VoiceSessionControllerTest {
 
     @Test
     fun rewriteSendsTheParagraphAndReplacesIt() = runTest {
-        val gateway = FakeGateway("make it polite") { "Could you send it?" }
+        val gateway = FakeGateway("make it polite") { "<edited_text>Could you send it?</edited_text>" }
         val controller = controller(gateway)
         val target = FakeTarget(EditorContext.of("Hi.\nSend it", "", "", "com.mail", ImeAction.Unspecified))
 
@@ -197,5 +197,16 @@ class VoiceSessionControllerTest {
         assertEquals("<selected_text>\nSend it\n</selected_text>", gateway.chats.single()[1].content)
         assertEquals(listOf(RewriteScope.Paragraph to "Could you send it?"), target.replaced)
         assertEquals(emptyList<String>(), target.inserted)
+    }
+
+    @Test
+    fun anEditReplyWithoutAResultLeavesTheTextAlone() = runTest {
+        val target = FakeTarget(EditorContext.of("", "", "river walk", "com.chat", ImeAction.Send))
+        val controller = controller(FakeGateway("make it a museum visit") { "river walk → museum visit" })
+
+        talk(controller, target, VoiceMode.Rewrite(RewriteScope.Selection))
+
+        assertTrue(target.replaced.isEmpty())
+        assertTrue(controller.state.value is SessionState.Error)
     }
 }

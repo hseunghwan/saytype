@@ -9,6 +9,7 @@ import com.saytype.android.core.text.EditorContext
 import java.util.Locale
 
 object PromptBuilder {
+    private val EDITED_TEXT = Regex("<edited_text>(.*?)</edited_text>", RegexOption.DOT_MATCHES_ALL)
     private const val MAX_TERM_CHARS = 120
     private const val MAX_STT_PROMPT_CHARS = 600
 
@@ -26,6 +27,12 @@ object PromptBuilder {
             if (hasSelection) ChatMessage(Role.User, "<selected_text>\n$selected\n</selected_text>") else null,
             ChatMessage(Role.User, "<transcription>\n$transcript\n</transcription>" + closing(mode, variants)),
         )
+    }
+
+    /** The text to put in the field. Blank when an edit reply has no tagged result, so stray wording never replaces the user's text. */
+    fun readReply(mode: VoiceMode, reply: String): String = when (mode) {
+        is VoiceMode.Rewrite -> EDITED_TEXT.findAll(reply).lastOrNull()?.groupValues?.get(1)?.trim().orEmpty()
+        VoiceMode.Dictation, is VoiceMode.Translation, VoiceMode.HelpMeWrite -> reply
     }
 
     fun systemPrompt(

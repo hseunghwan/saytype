@@ -11,7 +11,7 @@ export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"
 ./gradlew assembleDebug assembleRelease testDebugUnitTest
 ```
 
-On Windows `cmd`, run `gradlew.bat` with the same tasks. The APKs land in `app/build/outputs/apk/debug/app-debug.apk` and `app/build/outputs/apk/release/app-release.apk`. The release build is signed with the debug key so that it installs over a debug build. The unit tests run on the JVM and need no device.
+On Windows `cmd`, run `gradlew.bat` with the same tasks. The APKs land in `app/build/outputs/apk/debug/app-debug.apk` and `app/build/outputs/apk/release/app-release.apk`. The release build uses the key described in `~/.saytype/release.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Without that file it uses the debug key, so anyone can build it. Android does not install an app over one signed with a different key, so uninstall SayType before you switch between a published APK and your own build. The unit tests run on the JVM and need no device.
 
 Install with `adb -s <serial> install -r <apk>`. Do not run `gradlew installDebug` or a connected task, because those install on every running emulator.
 

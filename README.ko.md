@@ -84,19 +84,13 @@ powershell -ExecutionPolicy Bypass -File server\run.ps1
 
 처음 실행하면 음성 모델(약 1.6GB)을 내려받습니다. 그다음 창에 `http://100.`으로 시작하는 주소와 토큰이 나옵니다.
 
-**2. 앱을 빌드해서 설치합니다**
+**2. 앱을 설치합니다**
 
-Android SDK와 JDK 17 이상이 필요합니다. Android Studio에 둘 다 들어 있습니다.
-
-```powershell
-cd android
-.\gradlew.bat assembleRelease
-adb install app\build\outputs\apk\release\app-release.apk
-```
+휴대폰에서 [최신 릴리스](https://github.com/hseunghwan/saytype/releases/latest)의 APK를 내려받아 여세요. 처음에는 브라우저에서 앱을 설치하도록 허용할지 Android가 물어봅니다. 직접 빌드하려면 [android/README.md](android/README.md#build-and-test)(영어)를 보세요.
 
 **3. SayType을 열고** 안내를 따라가세요. 주소와 토큰을 입력하고, 키보드를 켜고, 연습까지 해 볼 수 있습니다.
 
-미리 빌드한 APK는 아직 없습니다. 휴대폰이 연결되지 않으면 [문제 해결](server/README.md#troubleshooting)(영어)을 보세요.
+휴대폰이 연결되지 않으면 [문제 해결](server/README.md#troubleshooting)(영어)을 보세요.
 
 ## 얼마나 빠른가요
 

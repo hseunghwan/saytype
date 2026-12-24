@@ -84,19 +84,13 @@ powershell -ExecutionPolicy Bypass -File server\run.ps1
 
 The first run downloads the speech model (about 1.6 GB). Then the window shows an address that starts with `http://100.` and a token.
 
-**2. Build and install the app**
+**2. Install the app**
 
-You need the Android SDK and a JDK 17 or newer. Android Studio includes both.
-
-```powershell
-cd android
-.\gradlew.bat assembleRelease
-adb install app\build\outputs\apk\release\app-release.apk
-```
+On the phone, download the APK from the [latest release](https://github.com/hseunghwan/saytype/releases/latest) and open it. Android asks you to allow installs from your browser the first time. To build it yourself, see [android/README.md](android/README.md#build-and-test).
 
 **3. Open SayType** and follow the setup. It asks for the address and the token, turns on the keyboard, and lets you practice.
 
-There is no prebuilt APK yet. If the phone cannot connect, see [troubleshooting](server/README.md#troubleshooting).
+If the phone cannot connect, see [troubleshooting](server/README.md#troubleshooting).
 
 ## How fast is it?
 

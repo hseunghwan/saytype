@@ -111,7 +111,7 @@ text = client.audio.transcriptions.create(model="whisper-1", file=open("speech.w
 | --- | --- | --- |
 | `GET /health` | none | `status`, `stt_model`, `stt_loaded`, `llm_backend`, `llm_model`. |
 | `GET /v1/models` | token | The STT model, `whisper-1`, and the LLM model. |
-| `POST /v1/audio/transcriptions` | token | Multipart `file` in WAV, Ogg Opus, M4A, MP3, or WebM. The gateway ignores `model`. `language` is an ISO code, and an absent value means auto-detect. `prompt` is Whisper's initial prompt, which suits dictionary terms. A `temperature` above 0 fixes the sampling temperature, and 0 or an absent value uses Whisper's fallback schedule. `response_format` is `json`, `text`, or `verbose_json`. |
+| `POST /v1/audio/transcriptions` | token | Multipart `file` in WAV, Ogg Opus, M4A, MP3, or WebM. The gateway ignores `model`. `language` is an ISO code, and an absent value means auto-detect. `prompt` is Whisper's initial prompt, which suits dictionary terms. A `temperature` above 0 fixes the sampling temperature, and 0 or an absent value lets Whisper retry an unsure passage at up to 0.4. `response_format` is `json`, `text`, or `verbose_json`. |
 | `POST /v1/chat/completions` | token | `messages` with `system`, `developer`, `user`, and `assistant` roles. `stream` true returns server-sent events in OpenAI chunk format, ending with `data: [DONE]`. The gateway accepts `model`, `temperature`, and `max_tokens` and ignores them, because the `claude` CLI has no flags for them. `llm.model` always answers. |
 
 Errors use the OpenAI shape `{"error": {"message", "type", "param", "code"}}`. A missing or wrong token returns 401. Bad audio, an unknown language code, or an invalid body returns 400. A CLI failure or timeout returns 502.

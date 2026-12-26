@@ -1,6 +1,14 @@
+import io
+import re
+from types import SimpleNamespace
+
+import numpy as np
 import pytest
 
-from conftest import ENCODINGS, tone_wav, transcode
+from conftest import ENCODINGS, LONG_SPOKEN, tone_wav, transcode
+from faster_whisper import decode_audio
+
+from gateway.stt import drop_invented_ending
 
 URL = "/v1/audio/transcriptions"
 
@@ -56,6 +64,29 @@ def test_prompt_and_temperature_are_accepted(client, auth, speech_wav):
     r = post(client, auth, speech_wav, prompt="Thursday, design meeting", temperature="0.2")
     assert r.status_code == 200
     assert "thursday" in words(r.json()["text"])
+
+
+def test_long_dictation_does_not_end_in_invented_words(client, auth, long_speech_wav):
+    """Whisper used to fill the near-silent last window of a long recording with a hundred random words."""
+    r = post(client, auth, long_speech_wav, response_format="verbose_json")
+    said = re.findall(r"\w+", " ".join(LONG_SPOKEN * 2).lower())
+    heard = re.findall(r"\w+", r.json()["text"].lower())
+    assert r.status_code == 200
+    assert len(said) - 25 < len(heard) <= len(said)  # the recording stops a few words early
+    assert len(set(heard) - set(said)) <= 8  # "6.30" for "half past six" and the like
+
+
+def test_text_for_a_silent_ending_is_dropped(speech_wav):
+    spoken = decode_audio(io.BytesIO(speech_wav))
+    end = len(spoken) / 16000
+    first = SimpleNamespace(seek=0, start=0.0)
+    invented = [SimpleNamespace(seek=500, start=end + 0.2), SimpleNamespace(seek=500, start=end + 1.0)]
+    with_pause = np.concatenate([spoken, np.zeros(2 * 16000, np.float32)])
+    assert drop_invented_ending([first, *invented], with_pause) == [first]
+    # Speech in the last window keeps its text, and so does a recording with one window.
+    real = SimpleNamespace(seek=500, start=end - 3.0)
+    assert drop_invented_ending([first, real], with_pause) == [first, real]
+    assert drop_invented_ending([first], with_pause) == [first]
 
 
 @pytest.mark.parametrize("ext", sorted(ENCODINGS))

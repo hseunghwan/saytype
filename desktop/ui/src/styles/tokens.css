@@ -1,0 +1,179 @@
+/* The colours, spacing and radii of the Android app (design/Tokens.kt). Type is one step smaller, for a desktop window. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-side: #f3f3f3;
+  --bg-raised: #ffffff;
+  --fill-thin: rgb(26 26 26 / 5%);
+  --fill: rgb(26 26 26 / 9%);
+  --fill-strong: rgb(26 26 26 / 16%);
+  --text: #161616;
+  --text-2: #474747;
+  --text-3: #666666;
+  --text-off: #a3a3a3;
+  --accent: #3554c8;
+  --on-accent: #ffffff;
+  --accent-text: #3554c8;
+  --accent-soft: #e6ebfa;
+  --action: #1e1e1e;
+  --on-action: #ffffff;
+  --warning: #a14800;
+  --warning-soft: rgb(161 72 0 / 8%);
+  --error: #c4162a;
+  --error-soft: rgb(196 22 42 / 8%);
+  --on-error: #ffffff;
+  --border: rgb(26 26 26 / 20%);
+  --border-thin: rgb(26 26 26 / 10%);
+  --scrim: rgb(0 0 0 / 40%);
+  --card: #ffffff;
+  --ink: rgb(22 22 22 / 22%);
+
+  --float-surface: #202020;
+  --float-outline: rgb(255 255 255 / 22%);
+  --float-ink: #f2f2f2;
+  --float-error: #ff7b86;
+
+  --fast: 150ms;
+  --standard: 200ms;
+
+  font-family: Pretendard, 'Pretendard Variable', 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #161616;
+  --bg-side: #1c1c1c;
+  --bg-raised: #242424;
+  --fill-thin: rgb(240 240 240 / 6%);
+  --fill: rgb(240 240 240 / 10%);
+  --fill-strong: rgb(240 240 240 / 20%);
+  --text: #efefef;
+  --text-2: #c2c2c2;
+  --text-3: #9c9c9c;
+  --text-off: #686868;
+  --accent: #8fa3ff;
+  --on-accent: #10153a;
+  --accent-text: #a3b4ff;
+  --accent-soft: #262e52;
+  --action: #ededed;
+  --on-action: #141414;
+  --warning: #ffb061;
+  --warning-soft: rgb(255 176 97 / 10%);
+  --error: #ff7b86;
+  --error-soft: rgb(255 123 134 / 10%);
+  --on-error: #2b0509;
+  --border: rgb(240 240 240 / 24%);
+  --border-thin: rgb(240 240 240 / 10%);
+  --scrim: rgb(0 0 0 / 60%);
+  --card: #2c2c2c;
+  --ink: rgb(239 239 239 / 38%);
+}
+
+/* The same values again: CSS cannot share a rule between a selector and a media query. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #161616;
+    --bg-side: #1c1c1c;
+    --bg-raised: #242424;
+    --fill-thin: rgb(240 240 240 / 6%);
+    --fill: rgb(240 240 240 / 10%);
+    --fill-strong: rgb(240 240 240 / 20%);
+    --text: #efefef;
+    --text-2: #c2c2c2;
+    --text-3: #9c9c9c;
+    --text-off: #686868;
+    --accent: #8fa3ff;
+    --on-accent: #10153a;
+    --accent-text: #a3b4ff;
+    --accent-soft: #262e52;
+    --action: #ededed;
+    --on-action: #141414;
+    --warning: #ffb061;
+    --warning-soft: rgb(255 176 97 / 10%);
+    --error: #ff7b86;
+    --error-soft: rgb(255 123 134 / 10%);
+    --on-error: #2b0509;
+    --border: rgb(240 240 240 / 24%);
+    --border-thin: rgb(240 240 240 / 10%);
+    --scrim: rgb(0 0 0 / 60%);
+    --card: #2c2c2c;
+    --ink: rgb(239 239 239 / 38%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+blockquote,
+pre,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon.solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

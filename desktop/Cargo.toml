@@ -1,0 +1,14 @@
+[workspace]
+members = ["app", "core"]
+resolver = "2"
+
+[workspace.package]
+rust-version = "1.89"
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

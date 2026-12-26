@@ -1,10 +1,10 @@
 # SayType gateway
 
-The gateway is a Python server for the SayType Android keyboard. It runs on a Windows PC with an NVIDIA GPU. It transcribes speech with faster-whisper (`large-v3-turbo`) on the GPU. It polishes the text with the `claude` CLI that is logged in on the PC. It speaks the OpenAI wire format, so any Whisper or OpenAI-compatible client can use it.
+The gateway is a Python server for the SayType apps. It runs on a Windows PC with an NVIDIA GPU. It transcribes speech with faster-whisper (`large-v3-turbo`) on the GPU. It polishes the text with the `claude` CLI that is logged in on the PC. It speaks the OpenAI wire format, so any Whisper or OpenAI-compatible client can use it.
 
 ## Run the gateway
 
-You need Python 3.11 on `PATH`, an NVIDIA driver with CUDA 12 support, and a logged-in `claude` CLI. Check the login with `claude auth status`.
+On Windows, the [desktop app](../desktop/README.md) can do all of this for you. To run the gateway by hand, you need Python 3.11 on `PATH`, an NVIDIA driver with CUDA 12 support, and a logged-in `claude` CLI. Check the login with `claude auth status`.
 
 1. Start the gateway from the repository root:
 

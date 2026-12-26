@@ -55,7 +55,9 @@ def main() -> None:
     sockets = bind(resolve(cfg.server.hosts), cfg.server.port)
     if not sockets:
         sys.exit("no address could be bound; check server.hosts in config.toml")
-    log.info("bearer token (from %s or SAYTYPE_TOKEN): %s", DEFAULT_CONFIG_PATH, cfg.token)
+    # A log file can be shared by mistake, so the token shows only in a console window.
+    shown = cfg.token if sys.stderr.isatty() else "(hidden in log files)"
+    log.info("bearer token (from %s or SAYTYPE_TOKEN): %s", DEFAULT_CONFIG_PATH, shown)
     log.info("llm backend %s, model %s", cfg.llm.backend.value, cfg.llm.model)
     server = uvicorn.Server(uvicorn.Config(create_app(cfg), log_level="info"))
     server.run(sockets=sockets)

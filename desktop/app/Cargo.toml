@@ -1,0 +1,55 @@
+[package]
+name = "saytype"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Voice typing that listens on your own PC"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+saytype-core = { path = "../core" }
+chrono = "0.4"
+cpal = "0.18.2"
+getrandom = "0.3"
+log = "0.4"
+reqwest = { version = "0.12", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+simplelog = "0.12"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+sys-locale = "0.3"
+tokio = { version = "1", features = ["sync", "time", "rt"] }
+toml = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-global-shortcut = "2"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_DataExchange",
+  "Win32_System_JobObjects",
+  "Win32_System_Memory",
+  "Win32_System_Ole",
+  "Win32_System_Threading",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Controls",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+ashpd = { version = "0.14", features = ["remote_desktop", "screencast"] }
+futures-util = "0.3"
+gtk = "0.19"
+x11rb = { version = "0.13", features = ["xtest"] }

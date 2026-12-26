@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "../../server/gateway/*.py": null,
+      "../../server/requirements.txt": null
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libasound2t64 | libasound2", "libglib2.0-bin", "xdg-desktop-portal"],
+        "recommends": ["xdg-desktop-portal-gnome"]
+      }
+    }
+  }
+}

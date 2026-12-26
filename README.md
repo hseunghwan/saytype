@@ -6,11 +6,14 @@
 
 **Talk the way you talk. Send the way you write.**
 
-An open-source voice keyboard for Android. Your own PC does the listening.
+Open-source voice typing for Android, Windows and Ubuntu. Your own PC does the listening.
 
 [![Android build](https://github.com/hseunghwan/saytype/actions/workflows/android.yml/badge.svg)](https://github.com/hseunghwan/saytype/actions/workflows/android.yml)
+[![Desktop build](https://github.com/hseunghwan/saytype/actions/workflows/desktop.yml/badge.svg)](https://github.com/hseunghwan/saytype/actions/workflows/desktop.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1e1e1e)](LICENSE)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3554c8)
+![Windows 10+](https://img.shields.io/badge/Windows-10%2B-3554c8)
+![Ubuntu 24.04+](https://img.shields.io/badge/Ubuntu-24.04%2B-3554c8)
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Privacy](#where-your-words-go) · [한국어](README.ko.md)
 
@@ -41,10 +44,10 @@ These are real outputs from the default models.
 <img src="docs/assets/screens.png" width="860" alt="Four screens: choosing a translation language, the floating bubble over another keyboard, history, and home statistics.">
 </div>
 
-- **Works in any app.** Use it as your keyboard, or keep the keyboard you have and tap the floating bubble.
+- **Works in any app.** On the phone, use it as your keyboard, or keep the keyboard you have and tap the floating bubble. On a computer, press a shortcut and speak.
 - **Learns your words.** Correct a name once and SayType adds it to your dictionary.
 - **Loses nothing.** Every recording lands in History. If the server was down, retry it later.
-- **Types in the right place.** If you move to another field while it works, it holds the text and asks.
+- **Types in the right place.** If you move to another field while it works, it does not type into the wrong one.
 - **Stays out of sensitive fields.** Voice is off in password fields.
 - **English and Korean interface.** Recognition covers the languages Whisper knows.
 
@@ -52,29 +55,45 @@ These are real outputs from the default models.
 
 ```mermaid
 flowchart LR
-    A["Phone<br/>records"] -- "audio, over Tailscale" --> B["Your PC<br/>Whisper on your GPU"]
+    A["Phone or computer<br/>records"] -- "audio, over Tailscale" --> B["Your PC<br/>Whisper on your GPU"]
     B -- "text only" --> C["Anthropic<br/>Claude tidies it"]
     C -- "clean text" --> B
-    B --> D["Phone<br/>types it"]
+    B --> D["Phone or computer<br/>types it"]
 ```
 
 - **Audio** goes to your PC and no further.
 - **Text** goes from your PC to Anthropic, through the Claude CLI you are signed in to. For voice edits, that includes the text you asked to change.
 - **Turn off AI polish** and plain dictation never leaves your devices. You get the raw transcript.
-- **History and recordings** stay on the phone for as long as you choose.
+- **History and recordings** stay on the device that made them, for as long as you choose.
 - **No accounts, no analytics, no SayType servers.**
 
 What you say can never run a command. The gateway starts Claude with every tool removed and kills it if one ever appears. [The security model](server/README.md#security-model) has the details, and a test that tries to break it.
 
 ## Quick start
 
+### On your Windows PC
+
+Install SayType from the [latest release](https://github.com/hseunghwan/saytype/releases/latest), and choose **Run on this PC** during setup. The app sets up the gateway and keeps it running. The first run downloads the speech model (about 1.6 GB).
+
 You need:
 
 - a Windows PC with an NVIDIA GPU, Python 3.11 and the [Claude CLI](https://code.claude.com/docs), signed in
-- an Android 8.0+ phone
-- [Tailscale](https://tailscale.com) on both, so the phone can reach the PC from anywhere
+- for another device, [Tailscale](https://tailscale.com) on both, so it can reach the PC from anywhere
 
-**1. Start the gateway on your PC**
+### On your phone
+
+The desktop app shows the address and the token for your phone on its **Server** page.
+
+1. On the phone (Android 8.0 or later), download the APK from the [latest release](https://github.com/hseunghwan/saytype/releases/latest) and open it. Android asks you to allow installs from your browser the first time.
+2. Open SayType and follow the setup. It asks for the address and the token, turns on the keyboard, and lets you practice.
+
+If the phone cannot connect, see [troubleshooting](server/README.md#troubleshooting).
+
+### On Ubuntu, or a second PC
+
+Install the `.deb` or the Windows installer from the same release, and enter the address and the token. [desktop/README.md](desktop/README.md) covers the one permission that GNOME asks for on Wayland.
+
+### Without the desktop app
 
 ```powershell
 git clone https://github.com/hseunghwan/saytype
@@ -82,15 +101,7 @@ cd saytype
 powershell -ExecutionPolicy Bypass -File server\run.ps1
 ```
 
-The first run downloads the speech model (about 1.6 GB). Then the window shows an address that starts with `http://100.` and a token.
-
-**2. Install the app**
-
-On the phone, download the APK from the [latest release](https://github.com/hseunghwan/saytype/releases/latest) and open it. Android asks you to allow installs from your browser the first time. To build it yourself, see [android/README.md](android/README.md#build-and-test).
-
-**3. Open SayType** and follow the setup. It asks for the address and the token, turns on the keyboard, and lets you practice.
-
-If the phone cannot connect, see [troubleshooting](server/README.md#troubleshooting).
+The window shows an address that starts with `http://100.` and a token. To build the apps yourself, see [android/README.md](android/README.md#build-and-test) and [desktop/README.md](desktop/README.md#build-and-test).
 
 ## How fast is it?
 
@@ -109,16 +120,18 @@ Median of 5 runs (1.63 to 2.02 s) with an RTX 4070 SUPER and an Android emulator
 | Part | What it is |
 | --- | --- |
 | [`android/`](android/README.md) | Kotlin and Jetpack Compose. The keyboard and the bubble are thin views over one session, driven by a pure state machine. |
+| [`desktop/`](desktop/README.md) | Rust and Tauri, with a React UI. The same state machine and prompts, plus the code that reads and fills other apps' text fields. |
 | [`server/`](server/README.md) | A small Python gateway with OpenAI-style endpoints. It runs faster-whisper on the GPU and a locked-down Claude CLI. |
 
-The app speaks the OpenAI wire format, so you can point it at any server with `/audio/transcriptions` and `/chat/completions`.
+The apps speak the OpenAI wire format, so you can point them at any server with `/audio/transcriptions` and `/chat/completions`.
 
 ## Good to know
 
 - SayType is young. It has been used on a Galaxy S23+ with Android 17 and on an Android 16 emulator. Other phones are untested.
+- The desktop app is new. On Linux it has been tested in GNOME on Ubuntu 24.04 and 26.04, in a virtual session with recorded speech.
 - The gateway runs on Windows with an NVIDIA GPU. Linux and macOS are untested.
 - Polishing counts against your own Claude usage.
-- SayType is a voice keyboard. It has no letter keys. The globe key takes you back to your usual keyboard.
+- On the phone, SayType is a voice keyboard with no letter keys. The globe key takes you back to your usual keyboard.
 - The model can still slip. **Draft** sometimes adds a detail you did not say, so read before you send.
 
 ## Contributing
